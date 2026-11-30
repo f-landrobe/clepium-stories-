@@ -32,8 +32,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pillow
+      - name: FFmpeg (para medir la duración de los videos)
+        run: which ffprobe || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
 
-      # Convierte los PNG nuevos de stories/ a JPG y los sube al repo,
+      # Convierte los PNG nuevos de stories/ a JPG y los sube al repo (los videos no se tocan),
       # así Instagram los puede descargar desde una URL pública.
       - name: Convertir PNG a JPG
         run: python convert.py
