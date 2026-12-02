@@ -6,7 +6,8 @@ Publica todos los días a las 12:00 (Buenos Aires) una tanda de stories en la p�
 
 - Las stories van en `stories/` con el formato `storyNN-M.png` o `storyNN-M.mp4` (NN = tanda, M = orden). Sirven imágenes (.png, .jpg) y videos (.mp4, .mov).
 - Videos: Instagram acepta de 3 a 60 s y Facebook hasta 90 s; si un video no entra, se saltea y la corrida queda en rojo. Se suben directo a Meta.
-- Desde el 1/12/2026 las tandas 4 a 11 llevan primero un video animado (`storyNN-0.mp4`), seguido de sus imágenes.
+- Desde el 2/12/2026 se publican solo los videos animados: uno por día (`story04-0.mp4` a `story11-0.mp4`), en loop.
+- Las imágenes de antes quedaron guardadas en `archivo/` (no se publican). Para volver a usarlas, se mueven de nuevo a `stories/`.
 - Cada día publica la tanda siguiente; después de la última vuelve a la primera.
 - Para sumar tandas, subí `story13-1.png`, `story13-2.png`, etc. a `stories/` y entran solas al loop.
 - `convert.py` pasa los PNG a JPG (Instagram solo acepta JPEG) y se corre solo en cada ejecución.
