@@ -1,0 +1,55 @@
+name: Publicar en el feed
+
+on:
+  workflow_dispatch:
+    inputs:
+      nombre:
+        description: "Nombre del video en feed/ sin extensión (ej.: 01-como-funciona-clepium)"
+        required: true
+      targets:
+        description: "Dónde publicar: fb,ig | fb | ig"
+        required: false
+        default: "fb,ig"
+      dry_run:
+        description: "1 = simular sin publicar"
+        required: false
+        default: "0"
+      forzar:
+        description: "1 = publicar aunque ya figure como publicado"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency: publish-stories
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: FFmpeg (para medir la duración del video)
+        run: which ffprobe || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Publicar
+        run: python publish_feed.py
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}
+          FB_PAGE_ID: "1202626252929000"
+          IG_USER_ID: "17841427548689045"
+          BRANCH: ${{ github.ref_name }}
+          NOMBRE: ${{ inputs.nombre }}
+          TARGETS: ${{ inputs.targets }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORZAR: ${{ inputs.forzar }}
+      - name: Guardar registro
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed/publicados.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Feed publicado: ${{ inputs.nombre }}" && git pull --rebase -q && git push)
