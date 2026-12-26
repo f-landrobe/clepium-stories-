@@ -1,13 +1,7 @@
 {
-  "last_tanda": 16,
-  "last_date": "2026-12-25",
+  "last_tanda": 4,
+  "last_date": "2026-12-26",
   "history": [
-    {
-      "date": "2026-10-23",
-      "tanda": 1,
-      "ok": 4,
-      "errors": 0
-    },
     {
       "date": "2026-10-24",
       "tanda": 2,
@@ -359,6 +353,12 @@
     {
       "date": "2026-12-25",
       "tanda": 16,
+      "ok": 2,
+      "errors": 0
+    },
+    {
+      "date": "2026-12-26",
+      "tanda": 4,
       "ok": 2,
       "errors": 0
     }
